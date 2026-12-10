@@ -1,0 +1,27 @@
+dataset	scale	purpose
+01_search/medium_10k	10,000 refs; 200 queries	medium correctness/performance
+01_search/large_100k	100,000 refs; 500 queries	large retrieval benchmark
+02_scheduling/medium_1k	1,000 tasks	DP correctness
+02_scheduling/large_10k	10,000 tasks	performance benchmark
+02_scheduling/stress_100k	100,000 tasks	stress benchmark
+02_scheduling/dense_10k	10,000 high-overlap intervals	distribution comparison
+02_scheduling/sparse_10k	10,000 low-overlap intervals	distribution comparison
+03_strings/dna_medium_400	50 pairs; length about 400	medium edit-distance test
+03_strings/dna_large_800	30 pairs; length about 800	large edit-distance test
+03_strings/dna_stress_1500	10 pairs; length about 1,500	stress edit-distance test
+03_strings/text_medium_600	20 pairs; length about 600	non-DNA alphabet test
+04_huffman	six 1 MiB / 5 MiB files plus demo	Huffman compression test
+05_lp/small	7 dense instances; m = n = 4..10	debugging and result checking
+05_lp/dense_500	3 instances; 500 x 500; all nonzero	distribution comparison
+05_lp/sparse_100	3 instances; 100 x 100; 10% nonzero	scaling
+05_lp/sparse_200	3 instances; 200 x 200; 10% nonzero	scaling
+05_lp/sparse_500	3 instances; 500 x 500; 10% nonzero	scaling and distribution comparison
+05_lp/worst_case	7 constructed instances; n = 4..16	entering rule comparison (worst case)
+05_lp/edge_cases	8 hand-written instances	unbounded, degenerate, multiple optima
+05_lp/sparse_1000	2 instances; 1000 x 1000; 10% nonzero	stress test
+06_sat/small_20	10 formulas; n = 20; ratio 4.75	brute force check
+06_sat/ratio_75	80 formulas; n = 75; ratio 3.0-6.0	difficulty vs clause/variable ratio
+06_sat/scale	35 formulas; ratio 4.26; n = 25-100	scaling
+06_sat/large_easy	10 formulas; ratio 2.0; n = 1000, 2000	large but easy
+06_sat/edge_cases	10 hand-written formulas	edge cases
+06_sat/stress	10 formulas; ratio 4.26; n = 125, 150	stress test

@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+demo_results/
+~$*
+
+# 课程数据包中的其他题目数据，本项目只使用 02_scheduling
+student_data/01_search/
+student_data/03_strings/
+student_data/04_huffman/
+student_data/05_lp/
+student_data/06_sat/
+
+# 课程说明文档，不属于项目交付物
+高级算法设计与分析_课程大作业_说明.docx

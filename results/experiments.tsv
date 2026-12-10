@@ -1,0 +1,6 @@
+dataset	task_count	max_value	selected_count	solve_ms_median	peak_mib
+medium_1k	1000	12607	121	1.631	0.033
+large_10k	10000	124839	1251	26.027	0.717
+stress_100k	100000	1253115	12460	346.016	8.270
+dense_10k	10000	21867	188	26.734	0.717
+sparse_10k	10000	503480	5850	26.749	0.717
