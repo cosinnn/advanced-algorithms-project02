@@ -60,20 +60,18 @@ def solve_dp(tasks: Sequence[Task]) -> ScheduleResult:
     ends = [task.end for task in ordered]
     # dp[i] is the best value using only ordered[:i].
     dp = [0] * (len(ordered) + 1)
+    previous = [0] * (len(ordered) + 1)
     for i, task in enumerate(ordered, start=1):
-        compatible_count = bisect_right(ends, task.start, 0, i - 1)
-        take = task.value + dp[compatible_count]
+        previous[i] = bisect_right(ends, task.start, 0, i - 1)
+        take = task.value + dp[previous[i]]
         dp[i] = take if take > dp[i - 1] else dp[i - 1]
 
     selected_reversed: list[Task] = []
     i = len(ordered)
     while i > 0:
-        task = ordered[i - 1]
-        compatible_count = bisect_right(ends, task.start, 0, i - 1)
-        take = task.value + dp[compatible_count]
-        if take > dp[i - 1]:
-            selected_reversed.append(task)
-            i = compatible_count
+        if dp[i] > dp[i - 1]:
+            selected_reversed.append(ordered[i - 1])
+            i = previous[i]
         else:
             i -= 1
 

@@ -3,7 +3,9 @@ from __future__ import annotations
 import random
 import tempfile
 import unittest
+from bisect import bisect_right
 from pathlib import Path
+from unittest.mock import patch
 
 from io_utils import read_tasks, write_result
 from scheduler import (
@@ -29,6 +31,24 @@ class SchedulingTests(unittest.TestCase):
         verify_schedule(tasks, result)
         self.assertEqual(result.max_value, 11)
         self.assertEqual(result.selected_ids, "T1,T2,T4")
+
+    def test_backtracking_reuses_compatible_prefixes(self) -> None:
+        tasks = [
+            Task("A", 0, 2, 5),
+            Task("B", 1, 3, 6),
+            Task("C", 2, 4, 5),
+            Task("D", 3, 5, 2),
+            Task("E", 4, 6, 5),
+        ]
+        with patch("scheduler.bisect_right", wraps=bisect_right) as search:
+            result = solve_dp(tasks)
+        self.assertEqual(search.call_count, len(tasks))
+        self.assertEqual(result.selected_ids, "A,C,E")
+        self.assertEqual(result.max_value, 15)
+
+    def test_backtracking_skips_tied_task(self) -> None:
+        tasks = [Task("A", 0, 2, 5), Task("B", 1, 3, 5)]
+        self.assertEqual(solve_dp(tasks).selected_ids, "A")
 
     def test_adjacent_tasks_are_compatible(self) -> None:
         tasks = [Task("A", 0, 2, 1), Task("B", 2, 4, 2)]
